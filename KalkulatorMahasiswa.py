@@ -1,39 +1,103 @@
 import streamlit as st
 
 # =======================
-# 🎓 KALKULATOR PROFIL MAHASISWA
+# 🎓 KALKULATOR PROFIL MAHASISWA (PUTIH & HITAM CLEAN)
 # =======================
 
 st.set_page_config(page_title="Kalkulator Profil Mahasiswa", page_icon="🎓", layout="centered")
 
-# ======== GAYA TAMPILAN ========
+# ======== CSS PUTIH & HITAM ========
 st.markdown("""
     <style>
-    body {
-        background-color: #111;
-        color: #f5f5f5;
+    body, .main, .stApp {
+        background-color: white !important;
+        color: black !important;
     }
-    .title {
-        color: #0dcaf0;
-        text-align: center;
-        font-size: 2.5em;
-        font-weight: bold;
-        letter-spacing: 1px;
-    }
-    .section {
-        border: 1px solid #333;
-        border-radius: 12px;
+
+    .main {
         padding: 20px;
-        background-color: #1e1e1e;
-        margin-top: 15px;
+        border-radius: 10px;
     }
-    .ipk {
-        color: #00ff99;
-        font-size: 1.4em;
-        font-weight: bold;
+
+    h1, h2, h3, h4, h5, h6, p, label, span, div {
+        color: #000 !important;
+    }
+
+    /* Input Box Styling Putih Bersih */
+    input, textarea, select {
+        background-color: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+        border-radius: 6px !important;
+        padding: 8px !important;
+    }
+
+    .stTextInput > div > div > input,
+    .stTextArea > div > textarea,
+    .stNumberInput input,
+    .stSelectbox div[data-baseweb="select"] > div {
+        background-color: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+        border-radius: 6px !important;
+    }
+
+    /* Popover dropdown */
+    div[data-baseweb="popover"] {
+        background-color: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+    }
+
+    /* Daftar opsi */
+    ul[role="listbox"],
+    div[role="listbox"] {
+        background-color: white !important;
+        color: black !important;
+        border-radius: 6px !important;
+    }
+
+    /* Item dalam dropdown */
+    li[role="option"],
+    div[role="option"] {
+        background-color: white !important;
+        color: black !important;
+    }
+
+    /* Saat hover atau terpilih */
+    li[role="option"]:hover,
+    div[role="option"]:hover,
+    li[aria-selected="true"],
+    div[aria-selected="true"] {
+        background-color: #f0f0f0 !important;
+        color: black !important;
+    }
+
+    /* Panah dropdown */
+    .stSelectbox svg {
+        fill: black !important;
+    }
+
+    /* Tombol */
+    .stButton > button {
+        background-color: #4CAF50 !important;
+        color: white !important;
+        border-radius: 8px !important;
+        border: none !important;
+        padding: 10px 20px !important;
+        font-weight: bold !important;
+    }
+
+    .stButton > button:hover {
+        background-color: #45a049 !important;
+    }
+
+    .stMarkdown, .stAlert {
+        color: black !important;
     }
     </style>
 """, unsafe_allow_html=True)
+
 
 # ======== JUDUL UTAMA ========
 st.title("🎓 Kalkulator Profil Mahasiswa")
@@ -96,7 +160,6 @@ total_nilai = st.number_input("Masukkan total nilai (hasil perkalian bobot x SKS
 # =======================
 # VALIDASI & HASIL AKHIR
 # =======================
-
 if st.button("✅ Tampilkan Hasil Akhir"):
     if (
         nama.strip() == "" or
